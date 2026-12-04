@@ -33,6 +33,8 @@
 html {
   scroll-behavior: smooth;
   font-size: 16px;
+  overflow-x: hidden;
+  width: 100%;
 }
 
 body {
@@ -41,6 +43,8 @@ body {
   color: var(--text-main);
   line-height: 1.65;
   min-height: 100vh;
+  width: 100%;
+  overflow-x: hidden;
   display: flex;
   flex-direction: column;
   -webkit-font-smoothing: antialiased;
@@ -360,41 +364,69 @@ ul {
 }
 
 /* ==========================================================================
-   Hero Section (Home Page)
+   Hero Section (Home Page with Lightly Blurred Sunset Background)
    ========================================================================== */
 .hero {
-  padding: 4.25rem 0 3.75rem;
-  background: radial-gradient(circle at top right, rgba(248, 220, 229, 0.65), transparent 55%),
-              linear-gradient(180deg, #FFF8FA 0%, #FFFFFF 100%);
+  position: relative;
+  padding: 4.5rem 0 4rem;
   border-bottom: 1px solid var(--border-subtle);
+  overflow: hidden;
+  background-color: var(--bg-page);
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: -14px;
+  background-image:
+    linear-gradient(
+      135deg,
+      rgba(255, 248, 250, 0.72) 0%,
+      rgba(248, 220, 229, 0.58) 55%,
+      rgba(255, 248, 250, 0.45) 100%
+    ),
+    url('../images/profile/hero-bg-blur.jpg');
+  background-size: cover;
+  background-position: center 45%;
+  background-repeat: no-repeat;
+  filter: blur(4px);
+  z-index: 1;
+}
+
+.hero .container {
+  position: relative;
+  z-index: 2;
 }
 
 .hero-grid {
   display: grid;
-  grid-template-columns: 1.3fr 0.7fr;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr);
   align-items: center;
   gap: 3rem;
 }
 
 .hero-title {
-  font-size: clamp(2.1rem, 4vw, 3.1rem);
+  font-size: clamp(2rem, 4.2vw, 3.2rem);
   margin: 0.85rem 0 0.5rem;
   letter-spacing: -0.02em;
+  color: #493A40;
+  overflow-wrap: break-word;
 }
 
 .hero-subtitle {
   font-family: var(--font-heading);
   font-size: 1.15rem;
-  font-weight: 500;
+  font-weight: 600;
   color: var(--dusty-rose-dark);
   margin-bottom: 1.1rem;
 }
 
 .hero-bio {
-  color: var(--text-secondary);
+  color: #55444C;
   font-size: 1.02rem;
-  margin-bottom: 1.5rem;
+  margin-bottom: 1.65rem;
   max-width: 600px;
+  line-height: 1.7;
 }
 
 .hero-highlights {
@@ -405,15 +437,17 @@ ul {
 }
 
 .highlight-pill {
-  background: var(--white);
-  border: 1px solid var(--pink-soft);
+  background: rgba(255, 255, 255, 0.82);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(243, 182, 200, 0.5);
+  box-shadow: 0 4px 15px rgba(73, 58, 64, 0.03);
   border-radius: var(--radius-sm);
   padding: 0.55rem 0.95rem;
   font-size: 0.86rem;
 }
 
 .highlight-pill strong {
-  color: var(--text-main);
   display: block;
   font-size: 0.76rem;
   text-transform: uppercase;
@@ -427,67 +461,22 @@ ul {
   gap: 0.9rem;
 }
 
-/* Profile Placeholder */
-.profile-frame {
-  background: linear-gradient(145deg, var(--pink-light), var(--white));
-  border: 2px dashed var(--dusty-rose);
-  border-radius: var(--radius-lg);
-  aspect-ratio: 4 / 5;
+.profile-photo {
+  display: block;
+  width: 100%;
   max-width: 320px;
+  height: auto;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  border-radius: var(--radius-lg);
+  border: 4px solid rgba(255, 255, 255, 0.9);
+  box-shadow: 0 12px 36px rgba(217, 141, 166, 0.28);
   margin: 0 auto;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-  padding: 1.5rem;
-  box-shadow: var(--shadow-md);
-}
-
-.profile-avatar-circle {
-  width: 88px;
-  height: 88px;
-  border-radius: 50%;
-  background: var(--white);
-  border: 2px solid var(--pink-soft);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: var(--dusty-rose-dark);
-  margin-bottom: 1rem;
-}
-
-.placeholder-label {
-  font-family: var(--font-heading);
-  font-weight: 600;
-  font-size: 0.92rem;
-  color: var(--text-main);
-  margin-bottom: 0.3rem;
-}
-
-.placeholder-hint {
-  font-size: 0.78rem;
-  color: var(--text-secondary);
 }
 
 /* ==========================================================================
-   Project Cards & Media Placeholders
+   Project Cards & Gallery
    ========================================================================== */
-.project-media-placeholder {
-  background: linear-gradient(135deg, var(--pink-light) 0%, #FFF2F6 100%);
-  border: 1.5px dashed var(--dusty-rose);
-  border-radius: var(--radius-sm);
-  height: 190px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-  padding: 1rem;
-  margin-bottom: 1.25rem;
-  color: var(--dusty-rose-dark);
-}
-
 .project-meta {
   font-size: 0.82rem;
   font-weight: 600;
@@ -532,7 +521,6 @@ ul {
   background-color: var(--dusty-rose);
 }
 
-/* Expandable Project Details */
 .project-details-panel {
   margin-top: 1rem;
   padding-top: 1rem;
@@ -541,6 +529,35 @@ ul {
 
 .project-details-panel[hidden] {
   display: none;
+}
+
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.5rem;
+}
+
+.gallery-item {
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.gallery-img {
+  width: 100%;
+  height: 240px;
+  object-fit: cover;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-subtle);
+}
+
+.gallery-caption {
+  font-family: var(--font-heading);
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--text-main);
+  text-align: center;
 }
 
 /* ==========================================================================
@@ -612,8 +629,27 @@ ul {
 }
 
 /* ==========================================================================
-   Contact Form & Info Cards
+   Contact Page, Form & Info Cards
    ========================================================================== */
+.contact-profile-header {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  margin-bottom: 1.5rem;
+  padding-bottom: 1.25rem;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.contact-photo {
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid var(--pink-soft);
+  box-shadow: var(--shadow-sm);
+  flex-shrink: 0;
+}
+
 .contact-item {
   display: flex;
   align-items: flex-start;
@@ -765,7 +801,14 @@ ul {
 @media (max-width: 960px) {
   .hero-grid {
     grid-template-columns: 1fr;
+    gap: 2rem;
     text-align: left;
+  }
+
+  .profile-photo {
+    width: 260px;
+    max-width: 100%;
+    height: 325px;
   }
 
   .grid-3, .grid-4 {
@@ -804,206 +847,12 @@ ul {
 }
 
 @media (max-width: 640px) {
-  .grid-2, .grid-3, .grid-4 {
-    grid-template-columns: 1fr;
-  }
-
-  .hero {
-    padding: 3rem 0 2.5rem;
-  }
-
-  .card {
-    padding: 1.35rem;
-  }
-}
-
-.profile-photo {
-  width: 100%;
-  max-width: 320px;
-  aspect-ratio: 4 / 5;
-  object-fit: cover;
-  border-radius: var(--radius-lg);
-  border: 3px solid var(--pink-soft);
-  box-shadow: var(--shadow-md);
-  margin: 0 auto;
-}
-
-/* ==========================================================================
-   Project Screenshots Gallery
-   ========================================================================== */
-.gallery-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 1.5rem;
-}
-
-.gallery-item {
-  padding: 1rem;
-  display: flex;
-  flex-direction: column;
-  gap: 0.75rem;
-}
-
-.gallery-img {
-  width: 100%;
-  height: 240px;
-  object-fit: cover;
-  border-radius: var(--radius-sm);
-  border: 1px solid var(--border-subtle);
-}
-
-.gallery-caption {
-  font-family: var(--font-heading);
-  font-size: 0.9rem;
-  font-weight: 500;
-  color: var(--text-main);
-  text-align: center;
-}
-
-@media (max-width: 640px) {
-  .gallery-grid {
-    grid-template-columns: 1fr;
-  }
-}
-
-/* ==========================================================================
-   Contact Page Profile Photo
-   ========================================================================== */
-.contact-profile-header {
-  display: flex;
-  align-items: center;
-  gap: 1.25rem;
-  margin-bottom: 1.5rem;
-  padding-bottom: 1.25rem;
-  border-bottom: 1px solid var(--border-subtle);
-}
-
-.contact-photo {
-  width: 96px;
-  height: 96px;
-  border-radius: 50%;
-  object-fit: cover;
-  border: 3px solid var(--pink-soft);
-  box-shadow: var(--shadow-sm);
-  flex-shrink: 0;
-}
-
-@media (max-width: 640px) {
-  .contact-profile-header {
-    flex-direction: column;
-    text-align: center;
-  }
-}
-
-/* ==========================================================================
-   Hero Section with Soft Blurred Background & Subtle Texture
-   ========================================================================== */
-.hero {
-  position: relative;
-  padding: 4.5rem 0 4rem;
-  border-bottom: 1px solid var(--border-subtle);
-  overflow: hidden;
-  background-color: var(--bg-page);
-}
-
-/* Fallback blur texture if image takes a moment to load */
-.hero::before {
-  content: "";
-  position: absolute;
-  inset: -14px; /* Prevents blurry white edges around the borders */
-  background-image:
-    linear-gradient(
-      135deg,
-      rgba(255, 248, 250, 0.72) 0%,
-      rgba(248, 220, 229, 0.58) 55%,
-      rgba(255, 248, 250, 0.45) 100%
-    ),
-    url('../images/profile/hero-bg-blur.jpg');
-  background-size: cover;
-  background-position: center 45%; /* Centers on the pink sunset sky and trees */
-  background-repeat: no-repeat;
-  filter: blur(4px); /* Light blur so tree branches & sunset glow remain visible */
-  z-index: 1;
-}
-
-/* Ensure all hero content stays crisply on top of the blurred background */
-.hero .container {
-  position: relative;
-  z-index: 2;
-}
-
-.hero-grid {
-  display: grid;
-  grid-template-columns: 1.25fr 0.75fr;
-  align-items: center;
-  gap: 3rem;
-}
-
-.hero-title {
-  font-size: clamp(2.2rem, 4.2vw, 3.2rem);
-  margin: 0.85rem 0 0.5rem;
-  letter-spacing: -0.02em;
-  color: #493A40;
-}
-
-.hero-subtitle {
-  font-family: var(--font-heading);
-  font-size: 1.15rem;
-  font-weight: 600;
-  color: var(--dusty-rose-dark);
-  margin-bottom: 1.1rem;
-}
-
-.hero-bio {
-  color: #55444C;
-  font-size: 1.02rem;
-  margin-bottom: 1.65rem;
-  max-width: 600px;
-  line-height: 1.7;
-}
-
-/* Subtle glassmorphism for info cards in the hero */
-.hero .highlight-pill {
-  background: rgba(255, 255, 255, 0.82);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  border: 1px solid rgba(243, 182, 200, 0.5);
-  box-shadow: 0 4px 15px rgba(73, 58, 64, 0.03);
-}
-
-.profile-photo {
-  width: 100%;
-  max-width: 320px;
-  aspect-ratio: 4 / 5;
-  object-fit: cover;
-  border-radius: var(--radius-lg);
-  border: 4px solid rgba(255, 255, 255, 0.9);
-  box-shadow: 0 12px 36px rgba(217, 141, 166, 0.28);
-  margin: 0 auto;
-}
-
-/* ==========================================================================
-   Mobile & Tablet Layout Overrides (Keep at the VERY BOTTOM of style.css)
-   ========================================================================== */
-html, body {
-  overflow-x: hidden;
-  width: 100%;
-}
-
-@media (max-width: 960px) {
-  .hero-grid {
-    grid-template-columns: 1fr !important;
-    gap: 2rem;
-  }
-
-  .profile-photo {
-    max-width: 260px;
-  }
-}
-
-@media (max-width: 640px) {
   .container {
     padding: 0 1.15rem;
+  }
+
+  .grid-2, .grid-3, .grid-4, .gallery-grid {
+    grid-template-columns: 1fr;
   }
 
   .hero {
@@ -1043,10 +892,20 @@ html, body {
   }
 
   .profile-photo {
-    max-width: 230px;
+    width: 230px;
+    max-width: 100%;
+    height: 288px;
   }
 
-  /* Prevent timeline & card text overflow on small phones */
+  .card {
+    padding: 1.35rem;
+  }
+
+  .contact-profile-header {
+    flex-direction: column;
+    text-align: center;
+  }
+
   .timeline {
     padding-left: 1.4rem;
   }
